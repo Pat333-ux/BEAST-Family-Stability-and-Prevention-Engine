@@ -1,0 +1,48 @@
+
+import { Household } from "../domain/Household.js";
+
+export interface HouseholdSearchFilters {
+  status?: Household["status"];
+  county?: string;
+  serviceArea?: string;
+  createdAfter?: Date;
+  createdBefore?: Date;
+  limit?: number;
+  offset?: number;
+}
+
+export interface HouseholdRepository {
+  create(household: Household): Promise<Household>;
+
+  findById(id: string): Promise<Household | null>;
+
+  findByReferenceCode(
+    referenceCode: string
+  ): Promise<Household | null>;
+
+  update(
+    id: string,
+    changes: Partial<Household>
+  ): Promise<Household>;
+
+  search(
+    filters: HouseholdSearchFilters
+  ): Promise<Household[]>;
+
+  exists(id: string): Promise<boolean>;
+
+  count(
+    filters?: HouseholdSearchFilters
+  ): Promise<number>;
+}
+
+export class HouseholdRepositoryError extends Error {
+  constructor(
+    message: string,
+    public readonly operation: string,
+    public readonly cause?: unknown
+  ) {
+    super(message);
+    this.name = "HouseholdRepositoryError";
+  }
+}
